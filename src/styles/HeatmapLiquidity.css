@@ -1,0 +1,532 @@
+/**
+ * ========================================
+ * HEATMAP LIQUIDITY STYLES
+ * ========================================
+ */
+
+.heatmap-liquidity {
+  background: linear-gradient(135deg, #1a1d2e 0%, #1e2235 100%);
+  border-radius: 12px;
+  padding: 20px;
+  height: 100%;
+  overflow-y: auto;
+}
+
+/* Header */
+.hl-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+  padding-bottom: 15px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.hl-header h3 {
+  margin: 0;
+  color: #fff;
+  font-size: 1.2em;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.view-modes {
+  display: flex;
+  gap: 5px;
+}
+
+.view-modes button {
+  padding: 6px 12px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 6px;
+  color: #9e9e9e;
+  font-size: 0.8em;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.view-modes button:hover {
+  background: rgba(255, 255, 255, 0.1);
+  color: #fff;
+}
+
+.view-modes button.active {
+  background: #00d4ff;
+  color: #0a0e27;
+  border-color: #00d4ff;
+}
+
+/* Current Price Section */
+.current-price-section {
+  background: rgba(0, 212, 255, 0.1);
+  border: 1px solid rgba(0, 212, 255, 0.3);
+  border-radius: 10px;
+  padding: 15px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 15px;
+  margin-bottom: 20px;
+}
+
+.current-price-section .label {
+  color: #9e9e9e;
+  font-size: 0.85em;
+}
+
+.current-price-section .price {
+  color: #00d4ff;
+  font-size: 1.5em;
+  font-weight: 700;
+  font-family: monospace;
+}
+
+.current-price-section .pair {
+  color: #fff;
+  font-weight: 600;
+  background: rgba(255, 255, 255, 0.1);
+  padding: 4px 10px;
+  border-radius: 4px;
+}
+
+/* Heatmap Container */
+.heatmap-container {
+  margin-bottom: 20px;
+}
+
+.heatmap-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.heatmap-row {
+  display: grid;
+  grid-template-columns: 100px 1fr 30px;
+  gap: 10px;
+  align-items: center;
+  padding: 6px 10px;
+  background: rgba(255, 255, 255, 0.02);
+  border-radius: 4px;
+  transition: background 0.2s ease;
+}
+
+.heatmap-row:hover {
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.heatmap-row.current {
+  background: rgba(0, 212, 255, 0.15);
+  border: 1px solid rgba(0, 212, 255, 0.3);
+}
+
+.price-label {
+  font-family: monospace;
+  font-size: 0.85em;
+  color: #fff;
+}
+
+.heatmap-bars {
+  display: flex;
+  gap: 4px;
+  height: 20px;
+}
+
+.buy-bar,
+.sell-bar {
+  height: 100%;
+  border-radius: 3px;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  padding: 0 6px;
+  min-width: 30px;
+  transition: width 0.3s ease;
+}
+
+.bar-value {
+  font-size: 0.7em;
+  color: rgba(255, 255, 255, 0.8);
+  font-weight: 600;
+}
+
+.zone-indicator {
+  font-size: 0.9em;
+  text-align: center;
+}
+
+.zone-indicator.buy_zone {
+  color: #26a69a;
+}
+
+.zone-indicator.sell_zone {
+  color: #ef5350;
+}
+
+/* Heatmap Legend */
+.heatmap-legend {
+  display: flex;
+  justify-content: center;
+  gap: 30px;
+  margin-top: 15px;
+  padding-top: 15px;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.legend-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #9e9e9e;
+  font-size: 0.85em;
+}
+
+.legend-color {
+  width: 16px;
+  height: 16px;
+  border-radius: 3px;
+}
+
+.legend-color.buy {
+  background: rgba(38, 166, 154, 0.7);
+}
+
+.legend-color.sell {
+  background: rgba(239, 83, 80, 0.7);
+}
+
+/* Levels Container */
+.levels-container {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.levels-section h4 {
+  margin: 0 0 12px;
+  color: #fff;
+  font-size: 1em;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.levels-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.level-item {
+  display: grid;
+  grid-template-columns: 100px 1fr 50px;
+  gap: 12px;
+  align-items: center;
+  padding: 10px 12px;
+  background: rgba(255, 255, 255, 0.03);
+  border-radius: 8px;
+  border-left: 3px solid;
+}
+
+.level-item.support {
+  border-left-color: #26a69a;
+}
+
+.level-item.resistance {
+  border-left-color: #ef5350;
+}
+
+.level-price {
+  font-family: monospace;
+  font-size: 0.9em;
+  color: #fff;
+  font-weight: 600;
+}
+
+.level-strength {
+  height: 6px;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 3px;
+  overflow: hidden;
+}
+
+.level-item.support .strength-bar {
+  height: 100%;
+  background: linear-gradient(90deg, #26a69a, #4caf50);
+  border-radius: 3px;
+}
+
+.level-item.resistance .strength-bar {
+  height: 100%;
+  background: linear-gradient(90deg, #ef5350, #f44336);
+  border-radius: 3px;
+}
+
+.level-value {
+  text-align: right;
+  font-size: 0.85em;
+  font-weight: 600;
+}
+
+.level-item.support .level-value {
+  color: #26a69a;
+}
+
+.level-item.resistance .level-value {
+  color: #ef5350;
+}
+
+/* Flow Container */
+.flow-container {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.flow-summary {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 15px;
+}
+
+.flow-metric {
+  background: rgba(255, 255, 255, 0.03);
+  padding: 15px;
+  border-radius: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.flow-metric.buy {
+  border-left: 3px solid #26a69a;
+}
+
+.flow-metric.sell {
+  border-left: 3px solid #ef5350;
+}
+
+.metric-label {
+  color: #9e9e9e;
+  font-size: 0.85em;
+}
+
+.metric-value {
+  font-size: 1.5em;
+  font-weight: 700;
+}
+
+.flow-metric.buy .metric-value {
+  color: #26a69a;
+}
+
+.flow-metric.sell .metric-value {
+  color: #ef5350;
+}
+
+.metric-bar {
+  height: 6px;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 3px;
+  overflow: hidden;
+}
+
+.flow-metric.buy .bar-fill {
+  height: 100%;
+  background: #26a69a;
+  border-radius: 3px;
+}
+
+.flow-metric.sell .bar-fill {
+  height: 100%;
+  background: #ef5350;
+  border-radius: 3px;
+}
+
+/* Flow Delta */
+.flow-delta {
+  background: rgba(255, 255, 255, 0.03);
+  padding: 15px;
+  border-radius: 10px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.delta-label {
+  color: #9e9e9e;
+  font-size: 0.9em;
+}
+
+.delta-value {
+  font-size: 1.3em;
+  font-weight: 700;
+}
+
+.delta-value.positive {
+  color: #26a69a;
+}
+
+.delta-value.negative {
+  color: #ef5350;
+}
+
+/* Flow Bias */
+.flow-bias {
+  background: rgba(255, 255, 255, 0.03);
+  padding: 15px;
+  border-radius: 10px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.bias-label {
+  color: #9e9e9e;
+  font-size: 0.9em;
+}
+
+.bias-tag {
+  padding: 6px 14px;
+  border-radius: 6px;
+  font-weight: 700;
+  font-size: 0.9em;
+}
+
+.bias-tag.bullish {
+  background: rgba(38, 166, 154, 0.2);
+  color: #26a69a;
+}
+
+.bias-tag.bearish {
+  background: rgba(239, 83, 80, 0.2);
+  color: #ef5350;
+}
+
+/* Absorption Zones */
+.absorption-zones {
+  background: rgba(255, 255, 255, 0.03);
+  padding: 15px;
+  border-radius: 10px;
+}
+
+.absorption-zones h4 {
+  margin: 0 0 12px;
+  color: #fff;
+  font-size: 0.95em;
+}
+
+.absorption-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.absorption-item {
+  display: grid;
+  grid-template-columns: 1fr 1fr 50px;
+  gap: 10px;
+  padding: 10px;
+  background: rgba(255, 255, 255, 0.03);
+  border-radius: 6px;
+}
+
+.absorption-price {
+  font-family: monospace;
+  color: #fff;
+  font-weight: 600;
+}
+
+.absorption-type {
+  color: #9e9e9e;
+  font-size: 0.85em;
+}
+
+.absorption-strength {
+  text-align: right;
+  color: #00d4ff;
+  font-weight: 600;
+}
+
+/* Stop Clusters */
+.stop-clusters {
+  margin-top: 20px;
+  padding-top: 20px;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.stop-clusters h4 {
+  margin: 0 0 15px;
+  color: #fff;
+  font-size: 1em;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.clusters-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.cluster {
+  background: rgba(255, 255, 255, 0.03);
+  padding: 15px;
+  border-radius: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  text-align: center;
+}
+
+.cluster.above {
+  border-top: 3px solid #26a69a;
+}
+
+.cluster.below {
+  border-top: 3px solid #ef5350;
+}
+
+.cluster-label {
+  color: #9e9e9e;
+  font-size: 0.8em;
+  text-transform: uppercase;
+}
+
+.cluster-price {
+  font-family: monospace;
+  font-size: 1.1em;
+  color: #fff;
+  font-weight: 600;
+}
+
+.cluster-strength {
+  font-size: 0.85em;
+  font-weight: 600;
+}
+
+.cluster.above .cluster-strength {
+  color: #26a69a;
+}
+
+.cluster.below .cluster-strength {
+  color: #ef5350;
+}
+
+/* Scrollbar */
+.heatmap-liquidity::-webkit-scrollbar {
+  width: 6px;
+}
+
+.heatmap-liquidity::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 3px;
+}
+
+.heatmap-liquidity::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: 3px;
+}

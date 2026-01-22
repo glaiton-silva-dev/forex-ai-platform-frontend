@@ -1,0 +1,443 @@
+/**
+ * ========================================
+ * BACKTEST PANEL STYLES
+ * ========================================
+ */
+
+.backtest-panel {
+  background: linear-gradient(135deg, #1a1d2e 0%, #1e2235 100%);
+  border-radius: 16px;
+  padding: 24px;
+  min-height: 100%;
+  overflow-y: auto;
+}
+
+/* Header */
+.bt-header {
+  margin-bottom: 24px;
+}
+
+.bt-header h2 {
+  color: #fff;
+  font-size: 1.5em;
+  margin: 0 0 8px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.bt-header .subtitle {
+  color: #9e9e9e;
+  font-size: 0.9em;
+  margin: 0;
+}
+
+/* Configuration */
+.bt-config {
+  background: rgba(255, 255, 255, 0.03);
+  border-radius: 12px;
+  padding: 20px;
+  margin-bottom: 24px;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.bt-config h3 {
+  color: #fff;
+  font-size: 1.1em;
+  margin: 0 0 16px;
+}
+
+.config-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.config-item {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.config-item label {
+  color: #9e9e9e;
+  font-size: 0.85em;
+}
+
+.config-item select,
+.config-item input {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 8px;
+  padding: 10px 12px;
+  color: #fff;
+  font-size: 0.95em;
+  transition: all 0.3s ease;
+}
+
+.config-item select:focus,
+.config-item input:focus {
+  outline: none;
+  border-color: #00d4ff;
+  box-shadow: 0 0 0 3px rgba(0, 212, 255, 0.1);
+}
+
+.run-backtest-btn {
+  width: 100%;
+  padding: 14px;
+  background: linear-gradient(135deg, #00d4ff, #00a8cc);
+  border: none;
+  border-radius: 10px;
+  color: #0a0e27;
+  font-size: 1em;
+  font-weight: 700;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  transition: all 0.3s ease;
+}
+
+.run-backtest-btn:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(0, 212, 255, 0.4);
+}
+
+.run-backtest-btn:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+}
+
+.run-backtest-btn .spinner {
+  width: 18px;
+  height: 18px;
+  border: 2px solid rgba(10, 14, 39, 0.3);
+  border-top-color: #0a0e27;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+/* Error */
+.bt-error {
+  background: rgba(239, 83, 80, 0.1);
+  border: 1px solid rgba(239, 83, 80, 0.3);
+  border-radius: 8px;
+  padding: 12px 16px;
+  color: #ef5350;
+  margin-bottom: 20px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+/* Results */
+.bt-results {
+  animation: fadeIn 0.5s ease;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Summary Cards */
+.results-summary {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 12px;
+  margin-bottom: 24px;
+}
+
+.summary-card {
+  background: rgba(255, 255, 255, 0.03);
+  border-radius: 12px;
+  padding: 16px;
+  text-align: center;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  transition: all 0.3s ease;
+}
+
+.summary-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+}
+
+.summary-card.highlight {
+  background: linear-gradient(135deg, rgba(0, 212, 255, 0.1), rgba(0, 168, 204, 0.1));
+  border-color: rgba(0, 212, 255, 0.3);
+}
+
+.summary-card.warning {
+  background: rgba(239, 83, 80, 0.05);
+  border-color: rgba(239, 83, 80, 0.2);
+}
+
+.card-label {
+  display: block;
+  color: #9e9e9e;
+  font-size: 0.8em;
+  text-transform: uppercase;
+  margin-bottom: 8px;
+}
+
+.card-value {
+  display: block;
+  font-size: 1.5em;
+  font-weight: 700;
+  color: #fff;
+  margin-bottom: 4px;
+}
+
+.card-value.positive {
+  color: #26a69a;
+}
+
+.card-value.negative {
+  color: #ef5350;
+}
+
+.card-sub {
+  display: block;
+  color: #9e9e9e;
+  font-size: 0.8em;
+}
+
+/* Equity Section */
+.equity-section {
+  background: rgba(255, 255, 255, 0.03);
+  border-radius: 12px;
+  padding: 20px;
+  margin-bottom: 24px;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.equity-section h3 {
+  color: #fff;
+  font-size: 1em;
+  margin: 0 0 16px;
+}
+
+.equity-chart {
+  position: relative;
+}
+
+.chart-container {
+  height: 200px;
+  background: rgba(0, 0, 0, 0.2);
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.chart-container svg {
+  width: 100%;
+  height: 100%;
+}
+
+.chart-labels {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 8px;
+  color: #9e9e9e;
+  font-size: 0.85em;
+}
+
+/* Timeframe Performance */
+.tf-performance {
+  margin-bottom: 24px;
+}
+
+.tf-performance h3 {
+  color: #fff;
+  font-size: 1em;
+  margin: 0 0 16px;
+}
+
+.tf-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+}
+
+.tf-card {
+  background: rgba(255, 255, 255, 0.03);
+  border-radius: 10px;
+  padding: 16px;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.tf-name {
+  display: block;
+  color: #00d4ff;
+  font-size: 1.1em;
+  font-weight: 700;
+  margin-bottom: 12px;
+}
+
+.tf-stats {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+
+.tf-stat {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.stat-label {
+  color: #9e9e9e;
+  font-size: 0.75em;
+}
+
+.stat-value {
+  color: #fff;
+  font-size: 0.95em;
+  font-weight: 600;
+}
+
+.stat-value.positive {
+  color: #26a69a;
+}
+
+.stat-value.negative {
+  color: #ef5350;
+}
+
+.tf-bar {
+  height: 6px;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 3px;
+  overflow: hidden;
+}
+
+.tf-bar-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #00d4ff, #26a69a);
+  border-radius: 3px;
+  transition: width 0.5s ease;
+}
+
+/* Trades Section */
+.trades-section {
+  background: rgba(255, 255, 255, 0.03);
+  border-radius: 12px;
+  padding: 20px;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.trades-section h3 {
+  color: #fff;
+  font-size: 1em;
+  margin: 0 0 16px;
+}
+
+.trades-table {
+  overflow-x: auto;
+}
+
+.table-header,
+.table-row {
+  display: grid;
+  grid-template-columns: 100px 80px 70px 50px 100px 80px;
+  gap: 12px;
+  padding: 12px;
+  align-items: center;
+}
+
+.table-header {
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 8px;
+  color: #9e9e9e;
+  font-size: 0.8em;
+  text-transform: uppercase;
+  font-weight: 600;
+}
+
+.table-row {
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+  font-size: 0.9em;
+  color: #fff;
+  transition: background 0.2s ease;
+}
+
+.table-row:hover {
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.table-row.win {
+  border-left: 3px solid #26a69a;
+}
+
+.table-row.loss {
+  border-left: 3px solid #ef5350;
+}
+
+.table-row .buy {
+  color: #26a69a;
+}
+
+.table-row .sell {
+  color: #ef5350;
+}
+
+.table-row .positive {
+  color: #26a69a;
+}
+
+.table-row .negative {
+  color: #ef5350;
+}
+
+.result-badge {
+  padding: 4px 8px;
+  border-radius: 4px;
+  font-size: 0.75em;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.result-badge.win {
+  background: rgba(38, 166, 154, 0.2);
+  color: #26a69a;
+}
+
+.result-badge.loss {
+  background: rgba(239, 83, 80, 0.2);
+  color: #ef5350;
+}
+
+/* Responsive */
+@media (max-width: 1024px) {
+  .tf-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 768px) {
+  .config-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .results-summary {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .tf-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .table-header,
+  .table-row {
+    grid-template-columns: 80px 60px 60px 40px 80px 60px;
+    font-size: 0.8em;
+    gap: 8px;
+    padding: 10px;
+  }
+}

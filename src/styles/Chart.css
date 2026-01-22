@@ -1,0 +1,335 @@
+/* Chart Styles */
+
+.chart-container {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.chart-header {
+  background: #1a2234;
+  padding: 1rem 1.5rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid #2a3f5f;
+}
+
+.chart-header h2 {
+  color: #00d4ff;
+  font-size: 1.5rem;
+}
+
+.timeframe-badge {
+  background: #00d4ff;
+  color: #0a0e27;
+  padding: 0.5rem 1rem;
+  border-radius: 6px;
+  font-weight: 700;
+  font-size: 0.9rem;
+}
+
+.chart-placeholder {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #0f1729 0%, #1a2234 100%);
+  position: relative;
+}
+
+.chart-info {
+  text-align: center;
+  color: #8b98a5;
+}
+
+.chart-icon {
+  font-size: 5rem;
+  margin-bottom: 1rem;
+  opacity: 0.3;
+}
+
+.chart-info h3 {
+  color: #00d4ff;
+  margin-bottom: 0.5rem;
+}
+
+.chart-info .note {
+  font-size: 0.85rem;
+  margin-top: 1rem;
+  font-style: italic;
+}
+
+.chart-overlay {
+  position: absolute;
+  bottom: 2rem;
+  left: 2rem;
+  right: 2rem;
+  background: rgba(26, 34, 52, 0.95);
+  padding: 1.5rem;
+  border-radius: 10px;
+  border: 1px solid #2a3f5f;
+}
+
+.trade-markers {
+  display: flex;
+  gap: 2rem;
+  flex-wrap: wrap;
+}
+
+.marker {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+
+.marker.entry {
+  color: #00d4ff;
+}
+
+.marker.stop {
+  color: #ff4455;
+}
+
+.marker.target {
+  color: #00d980;
+}
+
+/* Chart Canvas */
+.chart-canvas {
+  flex: 1;
+  background: linear-gradient(135deg, #0f1729 0%, #1a2234 100%);
+  position: relative;
+  padding: 1rem;
+}
+
+.chart-canvas svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.chart-labels {
+  position: absolute;
+  top: 0;
+  right: 1rem;
+  height: 100%;
+  pointer-events: none;
+}
+
+.price-label {
+  position: absolute;
+  right: 0;
+  transform: translateY(-50%);
+  padding: 0.4rem 0.8rem;
+  border-radius: 4px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  white-space: nowrap;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+  animation: slideInRight 0.5s ease;
+}
+
+@keyframes slideInRight {
+  from {
+    opacity: 0;
+    transform: translateX(20px) translateY(-50%);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0) translateY(-50%);
+  }
+}
+
+.price-label.entry {
+  background: #3b82f6;
+  color: white;
+  box-shadow: 0 0 20px rgba(59, 130, 246, 0.5);
+  animation-delay: 0.1s;
+}
+
+.price-label.stop {
+  background: #ef4444;
+  color: white;
+  box-shadow: 0 0 20px rgba(239, 68, 68, 0.5);
+  animation-delay: 0.2s;
+}
+
+.price-label.target {
+  background: #22c55e;
+  color: white;
+  box-shadow: 0 0 20px rgba(34, 197, 94, 0.5);
+  animation-delay: 0.3s;
+}
+
+.chart-footer {
+  background: #1a2234;
+  padding: 0.75rem 1.5rem;
+  border-top: 1px solid #2a3f5f;
+  text-align: center;
+}
+
+.chart-note {
+  color: #8b98a5;
+  font-size: 0.85rem;
+}
+
+/* Chart Header Enhanced */
+.chart-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.chart-title {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.chart-price-info {
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+}
+
+.current-price {
+  color: #00d4ff;
+  font-size: 1.5rem;
+  font-weight: 700;
+}
+
+.price-change {
+  padding: 0.3rem 0.8rem;
+  border-radius: 6px;
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+.price-change.positive {
+  background: #22c55e20;
+  color: #22c55e;
+}
+
+.price-change.negative {
+  background: #ef444420;
+  color: #ef4444;
+}
+
+/* Chart Tooltip */
+.chart-tooltip {
+  position: absolute;
+  background: rgba(26, 34, 52, 0.98);
+  border: 1px solid #2a3f5f;
+  border-radius: 8px;
+  padding: 0.75rem;
+  pointer-events: none;
+  z-index: 100;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
+  min-width: 140px;
+  animation: tooltipFadeIn 0.2s ease;
+}
+
+@keyframes tooltipFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-5px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.tooltip-time {
+  color: #00d4ff;
+  font-weight: 600;
+  margin-bottom: 0.5rem;
+  font-size: 0.85rem;
+  border-bottom: 1px solid #2a3f5f;
+  padding-bottom: 0.4rem;
+}
+
+.tooltip-row {
+  display: flex;
+  justify-content: space-between;
+  padding: 0.2rem 0;
+  font-size: 0.8rem;
+}
+
+.tooltip-row span:first-child {
+  color: #8b98a5;
+  font-weight: 600;
+  min-width: 20px;
+}
+
+.tooltip-row span:last-child {
+  color: #e0e0e0;
+  font-weight: 600;
+}
+
+.tooltip-row .high {
+  color: #22c55e;
+}
+
+.tooltip-row .low {
+  color: #ef4444;
+}
+
+.tooltip-row .positive {
+  color: #22c55e;
+}
+
+.tooltip-row .negative {
+  color: #ef4444;
+}
+
+/* Chart Legend */
+.chart-legend {
+  display: flex;
+  gap: 1.5rem;
+  align-items: center;
+  flex-wrap: wrap;
+  padding: 0.5rem 0;
+}
+
+.legend-item {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.85rem;
+  color: #e0e0e0;
+}
+
+.legend-item.rr {
+  background: #00d4ff20;
+  padding: 0.3rem 0.8rem;
+  border-radius: 4px;
+  color: #00d4ff;
+  font-weight: 600;
+}
+
+.legend-line {
+  width: 30px;
+  height: 3px;
+  border-radius: 2px;
+  display: inline-block;
+}
+
+.legend-line.sma {
+  background: #ffaa00;
+}
+
+.legend-line.entry {
+  background: #3b82f6;
+}
+
+.legend-line.stop {
+  background: #ef4444;
+}
+
+.legend-line.target {
+  background: #22c55e;
+}

@@ -1,0 +1,86 @@
+/* Stats Panel Styles */
+
+.stats-panel {
+  background: #1a2234;
+  padding: 1.5rem;
+  border-radius: 8px;
+  margin-top: 1.5rem;
+}
+
+.stats-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1rem;
+}
+
+.stats-header h3 {
+  color: #00d4ff;
+  font-size: 1.1rem;
+}
+
+.refresh-btn {
+  background: transparent;
+  border: 1px solid #2a3f5f;
+  color: #8b98a5;
+  padding: 0.5rem 0.75rem;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.refresh-btn:hover {
+  border-color: #00d4ff;
+  color: #00d4ff;
+}
+
+.stat-item {
+  display: flex;
+  justify-content: space-between;
+  padding: 0.75rem 0;
+  border-bottom: 1px solid #2a3f5f;
+}
+
+.stat-label {
+  color: #8b98a5;
+  font-size: 0.85rem;
+}
+
+.stat-value {
+  color: #e0e0e0;
+  font-weight: 600;
+}
+
+.stat-value.green {
+  color: #00d980;
+}
+
+.timeframe-stats {
+  margin-top: 1.5rem;
+  padding-top: 1rem;
+  border-top: 1px solid #2a3f5f;
+}
+
+.timeframe-stats h4 {
+  color: #8b98a5;
+  font-size: 0.85rem;
+  margin-bottom: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.tf-stat {
+  display: flex;
+  justify-content: space-between;
+  padding: 0.5rem 0;
+  font-size: 0.85rem;
+}
+
+.tf-name {
+  color: #8b98a5;
+}
+
+.tf-wr {
+  color: #00d4ff;
+  font-weight: 600;
+}
